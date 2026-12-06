@@ -165,7 +165,7 @@ BOOST_AUTO_TEST_CASE(ArrayConverterLengthOverflowTest) {
     using Huge = std::array<std::uint64_t, 4>;
     auto fits = std::make_shared<::binary::converters::ArrayConverter<Small>>(std::make_shared<HugeLengthConverter>());
     BOOST_REQUIRE_EQUAL(0x60000000, fits->Length());
-    BOOST_REQUIRE_THROW((std::make_shared<::binary::converters::ArrayConverter<Huge>>(std::make_shared<HugeLengthConverter>())), std::overflow_error);
+    BOOST_REQUIRE_THROW((void)std::make_shared<::binary::converters::ArrayConverter<Huge>>(std::make_shared<HugeLengthConverter>()), std::overflow_error);
 }
 
 BOOST_AUTO_TEST_CASE(ArrayConverterInContainerTest) {

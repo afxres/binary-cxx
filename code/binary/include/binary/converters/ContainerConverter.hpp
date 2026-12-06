@@ -26,9 +26,20 @@ private:
     std::shared_ptr<Converter<std::ranges::range_value_t<T>>> converter;
     bool copy;
 
+    // MSVC instantiates the virtual method bodies of a class template when the
+    // class itself is instantiated, so the dynamic cast has to stay out of the
+    // way for the element types LittleEndianConverter does not cover.
+    static bool CopyEligible(Converter<E>* converter) {
+        if constexpr (std::is_trivially_copyable_v<E>) {
+            return dynamic_cast<LittleEndianConverter<E>*>(converter) != nullptr;
+        } else {
+            return false;
+        }
+    }
+
 public:
     explicit ContainerConverter(const std::shared_ptr<Converter<std::ranges::range_value_t<T>>>& converter)
-        : converter(converter), copy(Contiguous && dynamic_cast<LittleEndianConverter<E>*>(converter.get()) != nullptr) {
+        : converter(converter), copy(Contiguous && CopyEligible(converter.get())) {
     }
 
     BINARY_OVERRIDE_ENCODE_METHOD(T) {

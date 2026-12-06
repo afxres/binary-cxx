@@ -9,7 +9,7 @@
 
 namespace binary::converters {
 template <typename T>
-    requires std::same_as<T, std::remove_cv_t<T>>
+    requires std::same_as<T, std::remove_cv_t<T>> && std::is_trivially_copyable_v<T>
 class LittleEndianConverter : public Converter<T> {
 public:
     LittleEndianConverter()

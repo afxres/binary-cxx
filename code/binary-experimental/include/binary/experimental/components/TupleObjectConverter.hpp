@@ -1,6 +1,7 @@
 #ifndef BINARY_EXPERIMENTAL_COMPONENTS_TUPLEOBJECTCONVERTER_HPP
 #define BINARY_EXPERIMENTAL_COMPONENTS_TUPLEOBJECTCONVERTER_HPP
 
+#include <array>
 #include <cstddef>
 #include <span>
 #include <tuple>
