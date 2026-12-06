@@ -4,9 +4,9 @@
 
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/TupleConverter.hpp>
 
 #include <map>
@@ -15,10 +15,10 @@
 #include <unordered_map>
 #include <unordered_set>
 
-namespace tests::binary::converters::ContainerConverterTests {
-BOOST_AUTO_TEST_SUITE(ContainerConverterTests)
+namespace tests::binary::converters::RangeConverterTests {
+BOOST_AUTO_TEST_SUITE(RangeConverterTests)
 
-using ContainerConverterTestTypeData = boost::mpl::list<
+using RangeConverterTestTypeData = boost::mpl::list<
     std::vector<int32_t>, std::vector<std::string>,
     std::list<int32_t>, std::list<std::string>,
     std::set<int32_t>, std::set<std::string>,
@@ -26,7 +26,7 @@ using ContainerConverterTestTypeData = boost::mpl::list<
     std::map<int32_t, int64_t>, std::map<int32_t, std::string>, std::map<std::string, int64_t>,
     std::unordered_map<int32_t, int64_t>, std::unordered_map<int32_t, std::string>, std::unordered_map<std::string, int64_t>>;
 
-BOOST_AUTO_TEST_CASE_TEMPLATE(ContainerConverterLengthTest, T, ContainerConverterTestTypeData) {
+BOOST_AUTO_TEST_CASE_TEMPLATE(RangeConverterLengthTest, T, RangeConverterTestTypeData) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int64_t>>(generator);
@@ -34,12 +34,12 @@ BOOST_AUTO_TEST_CASE_TEMPLATE(ContainerConverterLengthTest, T, ContainerConverte
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const int32_t, int64_t>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const int32_t, std::string>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const std::string, int64_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<T>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<T>>(generator);
     auto converter = ::binary::GetConverter<T>(generator);
     BOOST_REQUIRE_EQUAL(0, converter->Length());
 }
 
-BOOST_AUTO_TEST_CASE_TEMPLATE(ContainerConverterEncodeDecodeEmptyContainerTest, T, ContainerConverterTestTypeData) {
+BOOST_AUTO_TEST_CASE_TEMPLATE(RangeConverterEncodeDecodeEmptyContainerTest, T, RangeConverterTestTypeData) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int64_t>>(generator);
@@ -47,7 +47,7 @@ BOOST_AUTO_TEST_CASE_TEMPLATE(ContainerConverterEncodeDecodeEmptyContainerTest, 
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const int32_t, int64_t>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const int32_t, std::string>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const std::string, int64_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<T>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<T>>(generator);
     auto converter = ::binary::GetConverter<T>(generator);
     T source;
     BOOST_REQUIRE_EQUAL(0, source.size());
@@ -57,7 +57,7 @@ BOOST_AUTO_TEST_CASE_TEMPLATE(ContainerConverterEncodeDecodeEmptyContainerTest, 
     BOOST_REQUIRE_EQUAL(0, result.size());
 }
 
-BOOST_AUTO_TEST_CASE_TEMPLATE(ContainerConverterEncodeDecodeSingleDefaultValueContainerTest, T, ContainerConverterTestTypeData) {
+BOOST_AUTO_TEST_CASE_TEMPLATE(RangeConverterEncodeDecodeSingleDefaultValueContainerTest, T, RangeConverterTestTypeData) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int64_t>>(generator);
@@ -65,7 +65,7 @@ BOOST_AUTO_TEST_CASE_TEMPLATE(ContainerConverterEncodeDecodeSingleDefaultValueCo
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const int32_t, int64_t>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const int32_t, std::string>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const std::string, int64_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<T>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<T>>(generator);
     auto converter = ::binary::GetConverter<T>(generator);
     T source({std::ranges::range_value_t<T>{}});
     BOOST_REQUIRE_EQUAL(1, source.size());
@@ -86,10 +86,10 @@ std::string ToBytes(const std::vector<std::byte>& buffer) {
 }
 }
 
-BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoBlittableShortLengthPrefixTest) {
+BOOST_AUTO_TEST_CASE(RangeConverterEncodeAutoBlittableShortLengthPrefixTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<int32_t>>>(generator);
     auto converter = ::binary::GetConverter<std::vector<int32_t>>(generator);
     std::vector<int32_t> source{1, 2, 3, 4, 5};
     auto buffer = EncodeAutoWithLengthPrefix(converter, source);
@@ -101,10 +101,10 @@ BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoBlittableShortLengthPrefixTest)
     BOOST_REQUIRE(result == source);
 }
 
-BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoBlittableLengthPrefixBoundaryTest) {
+BOOST_AUTO_TEST_CASE(RangeConverterEncodeAutoBlittableLengthPrefixBoundaryTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<int32_t>>>(generator);
     auto converter = ::binary::GetConverter<std::vector<int32_t>>(generator);
     auto sixteen = EncodeAutoWithLengthPrefix(converter, std::vector<int32_t>(4, 1));
     BOOST_REQUIRE_EQUAL(17, sixteen.size());
@@ -115,10 +115,10 @@ BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoBlittableLengthPrefixBoundaryTe
     BOOST_REQUIRE_EQUAL(expected, ToBytes(std::vector<std::byte>(wide.begin(), wide.begin() + 4)));
 }
 
-BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoNonBlittableKeepsAnchorTest) {
+BOOST_AUTO_TEST_CASE(RangeConverterEncodeAutoNonBlittableKeepsAnchorTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::string>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::string>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::string>>>(generator);
     auto converter = ::binary::GetConverter<std::vector<std::string>>(generator);
     std::vector<std::string> source{"wire", "encode", "tuple", "named"};
     auto buffer = EncodeAutoWithLengthPrefix(converter, source);
@@ -133,10 +133,10 @@ BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoNonBlittableKeepsAnchorTest) {
     BOOST_REQUIRE(result == source);
 }
 
-BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoNonContiguousFixedLengthTest) {
+BOOST_AUTO_TEST_CASE(RangeConverterEncodeAutoNonContiguousFixedLengthTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::list<int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::list<int32_t>>>(generator);
     auto converter = ::binary::GetConverter<std::list<int32_t>>(generator);
     std::list<int32_t> source{1, 2, 3, 4, 5};
     auto buffer = EncodeAutoWithLengthPrefix(converter, source);
@@ -148,10 +148,10 @@ BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoNonContiguousFixedLengthTest) {
     BOOST_REQUIRE(result == source);
 }
 
-BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoNonContiguousVariableLengthKeepsAnchorTest) {
+BOOST_AUTO_TEST_CASE(RangeConverterEncodeAutoNonContiguousVariableLengthKeepsAnchorTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::string>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::list<std::string>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::list<std::string>>>(generator);
     auto converter = ::binary::GetConverter<std::list<std::string>>(generator);
     std::list<std::string> source{"wire", "encode", "tuple", "named"};
     auto buffer = EncodeAutoWithLengthPrefix(converter, source);
@@ -162,11 +162,11 @@ BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoNonContiguousVariableLengthKeep
     BOOST_REQUIRE_EQUAL(expected, ToBytes(buffer));
 }
 
-BOOST_AUTO_TEST_CASE(ContainerConverterEncodeAutoEmptyContainerTest) {
+BOOST_AUTO_TEST_CASE(RangeConverterEncodeAutoEmptyContainerTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<int32_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::list<int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::list<int32_t>>>(generator);
     auto vector = ::binary::GetConverter<std::vector<int32_t>>(generator);
     auto list = ::binary::GetConverter<std::list<int32_t>>(generator);
     BOOST_REQUIRE_EQUAL(std::string("\x00", 1), ToBytes(EncodeAutoWithLengthPrefix(vector, std::vector<int32_t>{})));

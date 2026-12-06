@@ -4,9 +4,9 @@
 
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/VariantConverter.hpp>
 
 #include <format>
@@ -228,7 +228,7 @@ BOOST_AUTO_TEST_CASE(VariantConverterWithMonostateInContainerTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<std::int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::VariantConverter<T>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<T>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<T>>>(generator);
     auto converter = ::binary::GetConverter<std::vector<T>>(generator);
     std::vector<T> source{T{}, T(42), T{}};
 
@@ -249,7 +249,7 @@ BOOST_AUTO_TEST_CASE(MonostateHasNoConverterTest) {
     // The empty case is a position, not a type: it has no converter to be used anywhere else.
     ::binary::Generator generator;
     BOOST_REQUIRE_THROW(::binary::GetConverter<std::monostate>(generator), std::invalid_argument);
-    BOOST_REQUIRE_THROW((::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::monostate>>>(generator)), std::invalid_argument);
+    BOOST_REQUIRE_THROW((::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::monostate>>>(generator)), std::invalid_argument);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

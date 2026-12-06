@@ -3,8 +3,8 @@
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
 #include <binary/converters/ComplexConverter.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 
 #include <array>
 #include <complex>
@@ -105,7 +105,7 @@ BOOST_AUTO_TEST_CASE(ComplexConverterInContainerTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<double>>(generator);
     ::binary::AddConverter<::binary::converters::ComplexConverter<std::complex<double>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::complex<double>>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::complex<double>>>>(generator);
 
     auto converter = ::binary::GetConverter<std::vector<std::complex<double>>>(generator);
     std::vector<std::complex<double>> source{{1.5, -2.25}};

@@ -12,14 +12,14 @@
 #include <binary/Allocator.hpp>
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/TupleConverter.hpp>
 #include <binary/experimental/Converter.hpp>
-#include <binary/experimental/converters/ContainerConverter.hpp>
 #include <binary/experimental/converters/LittleEndianConverter.hpp>
 #include <binary/experimental/converters/LittleEndianStringConverter.hpp>
+#include <binary/experimental/converters/RangeConverter.hpp>
 #include <binary/experimental/converters/TupleConverter.hpp>
 
 using Type01TemplateConverter = ::binary::experimental::Converter<Type01>;
@@ -55,8 +55,8 @@ Type01 GetTestDataOfType01() {
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<double>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::string>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<int32_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::string>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::string>>>(generator);
     return generator;
 }
 

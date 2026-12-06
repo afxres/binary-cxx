@@ -3,9 +3,9 @@
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
 #include <binary/converters/ArrayConverter.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 
 #include <array>
 #include <cstdint>
@@ -173,7 +173,7 @@ BOOST_AUTO_TEST_CASE(ArrayConverterInContainerTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<std::int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::ArrayConverter<Fixed>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<Source>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<Source>>(generator);
 
     auto converter = ::binary::GetConverter<Source>(generator);
     Source source{{1, 2, 3}, {4, 5, 6}};

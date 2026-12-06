@@ -2,10 +2,10 @@
 
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
 #include <binary/converters/OptionalConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/VariantConverter.hpp>
 
 #include <array>
@@ -138,8 +138,8 @@ BOOST_AUTO_TEST_CASE(OptionalConverterInContainerTest) {
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::string>>(generator);
     ::binary::AddConverter<::binary::converters::OptionalConverter<std::optional<std::int32_t>>>(generator);
     ::binary::AddConverter<::binary::converters::OptionalConverter<std::optional<std::string>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::optional<std::int32_t>>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::optional<std::string>>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::optional<std::int32_t>>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::optional<std::string>>>>(generator);
 
     auto numbers = ::binary::GetConverter<std::vector<std::optional<std::int32_t>>>(generator);
     std::vector<std::optional<std::int32_t>> numberSource{std::nullopt, 42, std::nullopt};

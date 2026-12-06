@@ -4,15 +4,15 @@
 
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/TupleConverter.hpp>
 
 #include <binary/experimental/Converter.hpp>
-#include <binary/experimental/converters/ContainerConverter.hpp>
 #include <binary/experimental/converters/LittleEndianConverter.hpp>
 #include <binary/experimental/converters/LittleEndianStringConverter.hpp>
+#include <binary/experimental/converters/RangeConverter.hpp>
 #include <binary/experimental/converters/TupleConverter.hpp>
 
 namespace tests::binary::experimental::converters::TupleConverterTests {
@@ -61,7 +61,7 @@ using VariableLengthStructureTypeTupleConverterTestTypeData = boost::mpl::list<O
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<double>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::string>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::string>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::string>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<Point>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<Circle>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<Object>>(generator);

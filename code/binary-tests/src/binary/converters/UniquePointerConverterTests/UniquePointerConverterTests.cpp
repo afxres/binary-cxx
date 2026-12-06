@@ -2,9 +2,9 @@
 
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/UniquePointerConverter.hpp>
 
 #include <cstdint>
@@ -108,8 +108,8 @@ BOOST_AUTO_TEST_CASE(UniquePointerConverterInContainerTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<std::int32_t>>(generator);
     ::binary::AddConverter<::binary::converters::UniquePointerConverter<std::unique_ptr<std::int32_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::unique_ptr<std::int32_t>>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::unique_ptr<std::int32_t>>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::int32_t>>>(generator);
 
     std::vector<std::unique_ptr<std::int32_t>> pointers;
     pointers.push_back(std::make_unique<std::int32_t>(1));
@@ -133,7 +133,7 @@ BOOST_AUTO_TEST_CASE(UniquePointerConverterVariableElementTest) {
     ::binary::Generator generator;
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::string>>(generator);
     ::binary::AddConverter<::binary::converters::UniquePointerConverter<std::unique_ptr<std::string>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::unique_ptr<std::string>>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::unique_ptr<std::string>>>>(generator);
 
     std::vector<std::unique_ptr<std::string>> source;
     source.push_back(std::make_unique<std::string>("a"));

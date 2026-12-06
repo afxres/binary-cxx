@@ -4,9 +4,9 @@
 
 #include <binary/Generator.hpp>
 #include <binary/GeneratorExtensions.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/TupleConverter.hpp>
 
 #include <map>
@@ -20,7 +20,7 @@ BOOST_AUTO_TEST_CASE(SharedObjectTupleObjectConverterIntegrationTest) {
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::string>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianStringConverter<std::u8string>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const std::string, std::string>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::map<std::string, std::string>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::map<std::string, std::string>>>(generator);
     ::binary::AddConverter<SharedObjectNamedObjectConverter>(generator);
     auto a = ::binary::GetConverter<SharedObject>(generator);
     auto b = ::binary::GetConverter<std::map<std::string, std::string>>(generator);

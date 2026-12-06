@@ -14,18 +14,18 @@
 #include <binary/GeneratorExtensions.hpp>
 #include <binary/components/NamedObjectConverter.hpp>
 #include <binary/components/TupleObjectConverter.hpp>
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
 #include <binary/converters/OptionalConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 #include <binary/converters/TupleConverter.hpp>
 #include <binary/experimental/Converter.hpp>
 #include <binary/experimental/components/NamedObjectConverter.hpp>
 #include <binary/experimental/components/TupleObjectConverter.hpp>
-#include <binary/experimental/converters/ContainerConverter.hpp>
 #include <binary/experimental/converters/LittleEndianConverter.hpp>
 #include <binary/experimental/converters/LittleEndianStringConverter.hpp>
 #include <binary/experimental/converters/OptionalConverter.hpp>
+#include <binary/experimental/converters/RangeConverter.hpp>
 #include <binary/experimental/converters/TupleConverter.hpp>
 
 #include "Types.hpp"
@@ -64,16 +64,16 @@ __extension__ using UInt128 = unsigned __int128;
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const std::int32_t, std::string>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<std::int32_t, std::string>>>(generator);
     ::binary::AddConverter<::binary::converters::LittleEndianConverter<std::byte>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::byte>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::int32_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::string>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::vector<std::int32_t>>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<std::optional<std::int32_t>>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::vector<Color>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::map<std::int32_t, std::string>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::byte>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::string>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::vector<std::int32_t>>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<std::optional<std::int32_t>>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::vector<Color>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::map<std::int32_t, std::string>>>(generator);
     ::binary::AddConverter<::binary::converters::TupleConverter<std::pair<const std::int32_t, std::int32_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::map<std::int32_t, std::int32_t>>>(generator);
-    ::binary::AddConverter<::binary::converters::ContainerConverter<std::set<std::int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::map<std::int32_t, std::int32_t>>>(generator);
+    ::binary::AddConverter<::binary::converters::RangeConverter<std::set<std::int32_t>>>(generator);
     ::binary::AddConverter<::binary::components::NamedObjectConverter<Tiny, TinySchema>>(generator);
     ::binary::AddConverter<::binary::components::NamedObjectConverter<Person, PersonSchema>>(generator);
     ::binary::AddConverter<::binary::components::NamedObjectConverter<Mid, MidSchema>>(generator);

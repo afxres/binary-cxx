@@ -1,11 +1,11 @@
 #include <boost/test/data/test_case.hpp>
 #include <boost/test/unit_test.hpp>
 
-#include <binary/converters/ContainerConverter.hpp>
 #include <binary/converters/LittleEndianConverter.hpp>
 #include <binary/converters/LittleEndianStringConverter.hpp>
+#include <binary/converters/RangeConverter.hpp>
 
-namespace tests::binary::converters::ContainerConverterTests {
+namespace tests::binary::converters::RangeConverterTests {
 BOOST_AUTO_TEST_SUITE(CustomNoReserveFunctionContainerTests)
 
 template <typename T>
@@ -29,7 +29,7 @@ public:
 BOOST_AUTO_TEST_CASE(CustomNoReserveFunctionContainerEncodeDecodeNumberTypeTest) {
     CustomNoReserveFunctionContainer<int32_t> source;
     source.List = {6, 7, 8, 9, 10, 11};
-    ::binary::converters::ContainerConverter<CustomNoReserveFunctionContainer<int32_t>> converter(std::make_shared<::binary::converters::LittleEndianConverter<int32_t>>());
+    ::binary::converters::RangeConverter<CustomNoReserveFunctionContainer<int32_t>> converter(std::make_shared<::binary::converters::LittleEndianConverter<int32_t>>());
     ::binary::Allocator allocator;
     converter.Encode(allocator, source);
     BOOST_REQUIRE_EQUAL(allocator.Length(), 24);
@@ -41,7 +41,7 @@ BOOST_AUTO_TEST_CASE(CustomNoReserveFunctionContainerEncodeDecodeNumberTypeTest)
 BOOST_AUTO_TEST_CASE(CustomNoReserveFunctionContainerEncodeDecodeConstantModifierStringTypeTest) {
     CustomNoReserveFunctionContainer<const std::string> source;
     source.List = {"E", "F"};
-    ::binary::converters::ContainerConverter<CustomNoReserveFunctionContainer<const std::string>> converter(std::make_shared<::binary::converters::LittleEndianStringConverter<std::string>>());
+    ::binary::converters::RangeConverter<CustomNoReserveFunctionContainer<const std::string>> converter(std::make_shared<::binary::converters::LittleEndianStringConverter<std::string>>());
     ::binary::Allocator allocator;
     converter.Encode(allocator, source);
     BOOST_REQUIRE_EQUAL(allocator.Length(), 4);

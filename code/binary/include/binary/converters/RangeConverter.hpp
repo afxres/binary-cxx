@@ -1,5 +1,5 @@
-#ifndef BINARY_CONVERTERS_CONTAINERCONVERTER_HPP
-#define BINARY_CONVERTERS_CONTAINERCONVERTER_HPP
+#ifndef BINARY_CONVERTERS_RANGECONVERTER_HPP
+#define BINARY_CONVERTERS_RANGECONVERTER_HPP
 
 #include <cassert>
 #include <memory>
@@ -18,7 +18,7 @@ namespace binary::converters {
 // element boundaries, so treating it as a range yields a wire nothing else reads.
 template <typename T>
     requires std::same_as<T, std::remove_cv_t<T>> && (!requires { ::binary::internal::TupleSize<T>::Value; })
-class ContainerConverter : public Converter<T> {
+class RangeConverter : public Converter<T> {
 private:
     using E = std::ranges::range_value_t<T>;
     static constexpr bool Contiguous = (requires(T& item) { item.data(); }) && (sizeof(E) == 1 || std::is_trivially_copyable_v<E>);
@@ -38,7 +38,7 @@ private:
     }
 
 public:
-    explicit ContainerConverter(const std::shared_ptr<Converter<std::ranges::range_value_t<T>>>& converter)
+    explicit RangeConverter(const std::shared_ptr<Converter<std::ranges::range_value_t<T>>>& converter)
         : converter(converter), copy(Contiguous && CopyEligible(converter.get())) {
     }
 

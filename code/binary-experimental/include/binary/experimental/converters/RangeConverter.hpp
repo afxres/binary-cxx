@@ -1,5 +1,5 @@
-#ifndef BINARY_EXPERIMENTAL_CONVERTERS_CONTAINERCONVERTER_HPP
-#define BINARY_EXPERIMENTAL_CONVERTERS_CONTAINERCONVERTER_HPP
+#ifndef BINARY_EXPERIMENTAL_CONVERTERS_RANGECONVERTER_HPP
+#define BINARY_EXPERIMENTAL_CONVERTERS_RANGECONVERTER_HPP
 
 #include <bit>
 #include <concepts>
@@ -21,7 +21,7 @@ namespace binary::experimental::converters {
 // element boundaries, so treating it as a range yields a wire nothing else reads.
 template <typename T>
     requires std::same_as<T, std::remove_cv_t<T>> && (!requires { ::binary::internal::TupleSize<T>::Value; })
-struct ContainerConverter : ConverterMethodHelper<ContainerConverter<T>> {
+struct RangeConverter : ConverterMethodHelper<RangeConverter<T>> {
     using ValueType = std::ranges::range_value_t<T>;
     using ValueConverterType = typename ::binary::experimental::ConverterTypeHelper<ValueType>::Type;
     static constexpr bool Contiguous = std::same_as<ValueConverterType, ::binary::experimental::converters::LittleEndianConverter<ValueType>> && std::is_trivially_copyable_v<ValueType> && requires(T& item) { item.data(); item.size(); };
@@ -94,7 +94,7 @@ template <typename T>
     std::ranges::input_range<T> && (!requires(const T& item) { item.c_str(); }) &&
     (!requires { ::binary::internal::TupleSize<T>::Value; })
 struct ConverterTypeHelper<T> {
-    using Type = ::binary::experimental::converters::ContainerConverter<T>;
+    using Type = ::binary::experimental::converters::RangeConverter<T>;
 };
 }
 

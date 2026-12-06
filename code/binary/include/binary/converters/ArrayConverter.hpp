@@ -17,7 +17,7 @@ class ArrayConverter;
 
 // `std::array` is a fixed size container with no `emplace`, and unlike a tuple it
 // has no trailing member to delimit the last element: every element stays
-// self-delimited, so neither `ContainerConverter` nor `TupleConverter` serves it.
+// self-delimited, so neither `RangeConverter` nor `TupleConverter` serves it.
 template <typename E, size_t N>
     requires std::same_as<E, std::remove_cv_t<E>>
 class ArrayConverter<std::array<E, N>> : public Converter<std::array<E, N>> {

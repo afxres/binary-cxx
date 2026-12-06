@@ -127,7 +127,7 @@ converters must be created, shared or injected at run time.
 | :--------------------------------------------------------------- | :----------------------------------------------------------------------------- |
 | Arithmetic types, enums                                          | `LittleEndianConverter<T>`                                                     |
 | `std::string`, `std::u16string`, `std::u32string`                | `LittleEndianStringConverter<T>`                                               |
-| Ranges (`std::vector`, `std::list`, `std::set`, `std::map`, ...) | `ContainerConverter<T>`                                                        |
+| Ranges (`std::vector`, `std::list`, `std::set`, `std::map`, ...) | `RangeConverter<T>`                                                            |
 | `std::tuple`                                                     | `TupleConverter<T>`                                                            |
 | `std::array<T, N>`                                               | `ArrayConverter<T>`                                                            |
 | `std::complex<float>`, `std::complex<double>`                    | `ComplexConverter<T>`                                                          |
