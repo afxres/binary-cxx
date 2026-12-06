@@ -16,6 +16,7 @@ private:
 
 public:
     template <typename R>
+        requires(!std::is_same_v<std::remove_cvref_t<R>, CustomNoEmplaceFunctionContainer>)
     CustomNoEmplaceFunctionContainer(R&& vector)
         : vector(std::forward<R>(vector)) {}
 

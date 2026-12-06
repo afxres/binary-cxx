@@ -82,7 +82,7 @@ BOOST_AUTO_TEST_CASE(OptionalConverterDecodeTest) {
     std::span<const std::byte> span(buffer);
     auto result = DecodeAuto<N>(span);
     BOOST_REQUIRE(result.has_value());
-    BOOST_REQUIRE_EQUAL(42, *result);
+    BOOST_REQUIRE_EQUAL(42, *result); // NOLINT(bugprone-unchecked-optional-access): BOOST_REQUIRE above checks
     BOOST_REQUIRE_EQUAL(0, span.size());
 
     std::array<std::byte, 1> empty{std::byte{0x00}};

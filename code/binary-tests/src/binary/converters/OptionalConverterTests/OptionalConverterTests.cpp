@@ -100,7 +100,7 @@ BOOST_AUTO_TEST_CASE(OptionalConverterDecodeTest) {
     std::span<const std::byte> filledSpan(filled);
     auto filledResult = converter->DecodeAuto(filledSpan);
     BOOST_REQUIRE(filledResult.has_value());
-    BOOST_REQUIRE_EQUAL(42, *filledResult);
+    BOOST_REQUIRE_EQUAL(42, *filledResult); // NOLINT(bugprone-unchecked-optional-access): BOOST_REQUIRE above checks
     BOOST_REQUIRE_EQUAL(0, filledSpan.size());
 }
 

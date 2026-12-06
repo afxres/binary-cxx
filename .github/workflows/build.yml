@@ -16,7 +16,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-format g++ libboost-dev shfmt shellcheck
+          sudo apt-get install -y clang clang-format clang-tidy cmake g++ libboost-dev libboost-test-dev shfmt shellcheck
 
       # Advisory: clang-format output is not stable across major versions, so a
       # runner image bump may reformat a file no commit touched. Report it, but
@@ -24,6 +24,13 @@ jobs:
       - name: Format
         continue-on-error: true
         run: bash scripts/check-format.sh
+
+      # Advisory for the same reason: new clang-tidy releases add checks, and a
+      # runner bump can flag code no commit touched. A check is only worth having
+      # if it stays green on a clean tree, which the script enforces locally.
+      - name: Tidy
+        continue-on-error: true
+        run: bash scripts/check-tidy.sh
 
       # Each header compiled on its own, which is the only way a missing include
       # shows up: through a translation unit that happens to include the same

@@ -116,9 +116,9 @@ BOOST_AUTO_TEST_CASE(TokenWithSimpleNamedObjectTest) {
     auto buffer = ::binary::Allocator::Invoke([&](auto& allocator) { return converter->Encode(allocator, source); });
     auto token = ::binary::Token(generator, buffer);
 
-    auto path = token.At("path");
-    auto main = token.At("main");
-    auto backup = token.At("backup");
+    const auto& path = token.At("path");
+    const auto& main = token.At("main");
+    const auto& backup = token.At("backup");
     BOOST_REQUIRE_EQUAL(3, token.Children().size());
 
     auto firstId = main.At("id");

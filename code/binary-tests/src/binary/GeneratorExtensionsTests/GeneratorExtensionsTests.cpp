@@ -50,11 +50,11 @@ private:
     int result;
 
 public:
-    FakeNonTemplateMultipleArgumentsConverter(std::shared_ptr<Converter<double>>) {
+    FakeNonTemplateMultipleArgumentsConverter(const std::shared_ptr<Converter<double>>&) {
         this->result = 1;
     }
 
-    FakeNonTemplateMultipleArgumentsConverter(std::shared_ptr<Converter<double>>, std::shared_ptr<Converter<std::string>>) {
+    FakeNonTemplateMultipleArgumentsConverter(const std::shared_ptr<Converter<double>>&, const std::shared_ptr<Converter<std::string>>&) {
         this->result = 2;
     }
 

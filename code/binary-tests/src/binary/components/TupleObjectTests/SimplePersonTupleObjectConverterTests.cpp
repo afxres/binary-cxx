@@ -24,7 +24,7 @@ public:
     auto GetAge() const { return this->age; }
     void SetAge(int8_t age) { this->age = age; }
     auto GetName() const { return this->name; }
-    void SetName(std::string name) { this->name = name; }
+    void SetName(std::string name) { this->name = std::move(name); }
 };
 
 struct SimplePersonSchema {
@@ -44,7 +44,7 @@ struct SimplePersonCustomSchema {
         },
         ::binary::components::TupleMember{
             [](const SimplePersonCustom& item) { return item.GetName(); },
-            [](SimplePersonCustom& item, auto&& result) { item.SetName(std::move(result)); },
+            [](SimplePersonCustom& item, auto&& result) { item.SetName(std::forward<decltype(result)>(result)); },
         },
     };
 };

@@ -24,7 +24,7 @@
 namespace tests::binary::experimental::converters::VariantConverterTests {
 class FakeCopyType {
 public:
-    FakeCopyType() {}
+    FakeCopyType() = default;
     FakeCopyType(const FakeCopyType&) { throw std::logic_error("fake copy"); }
     FakeCopyType& operator=(const FakeCopyType&) = default;
 };

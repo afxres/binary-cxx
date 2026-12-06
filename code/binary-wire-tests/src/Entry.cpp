@@ -117,7 +117,7 @@ size_t HeaderWidth(const std::string& form, const std::string& payload) {
     if ((width != 1 && width != 4) || (payload.size() + width * 2 != form.size())) {
         return 0;
     }
-    return form.compare(form.size() - payload.size(), payload.size(), payload) == 0 ? width : 0;
+    return form.ends_with(payload) ? width : 0;
 }
 
 // Both header widths a reader has to accept, whether or not the table lists them.

@@ -221,34 +221,6 @@ bash scripts/test-multiarch.sh x86_64 aarch64 armhf s390x
 | armhf   | 32   | little | 3 passed | ok     |
 | s390x   | 64   | big    | 3 passed | ok     |
 
-Besides the two unit suites, `binary-wire-tests` asserts the cross-language wire contract. It reads
-`wire.tsv` — the same file, byte for byte, in every language repository — and checks every row marked
-`cxx` through both APIs and both entry points: `Encode` for the bare form, and the auto rule
-(`EncodeAuto`, i.e. a length prefix only where the converter is variable-length) for the self-delimiting
-one. The auto column may list more than one legal byte string, separated by `|`: a length header is 1 byte
-or 4 bytes and both widths are legal, so a row passes when the produced bytes equal one of the listed
-forms and fails otherwise — there is no decode fallback, because a value comparison would hide a real byte
-difference. The decode direction always runs twice: every row that carries its own length header is
-decoded from both a 1 byte and a 4 byte header, whether or not the table lists both, because a reader that
-only handles the width its own writer emits is a split reader. The `cs` and `cxx` markers simply state
-where the supported type sets differ between languages; they live in the file itself, so a missing row
-cannot be mistaken for a passing one.
-
-Cross targets run under `qemu-user` with their own sysroot, so no `binfmt_misc` setup is needed.
-`--all` adds every supported target and skips the ones whose toolchain is not installed,
-`--allow-missing` turns a missing toolchain into a skip instead of a failure, and `--clean`
-reconfigures from scratch. The width and endianness of the produced binaries are read back from
-their ELF header, so a mislabelled target cannot pass silently.
-
-The scripts themselves are checked by `bash scripts/check-shell.sh`: `bash -n` for syntax,
-`shfmt -d` for formatting (the style lives in `.editorconfig`, shared with editors) and
-`shellcheck -S warning` for lint. `--fix` rewrites the files in place.
-
-The C++ sources are formatted by `bash scripts/check-format.sh`: `clang-format --dry-run --Werror`
-over every file under `code/`, with the style in `.clang-format`; `--fix` rewrites them in place.
-clang-format's output is not stable across major versions, so CI reports that check rather than
-gating on it.
-
 ## License
 
 [MIT](LICENSE)

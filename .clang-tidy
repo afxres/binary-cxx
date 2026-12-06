@@ -1,0 +1,18 @@
+---
+# Static-analysis checks that complement the compiler warnings already enabled
+# in code/CMakeLists.txt. Deliberately narrow: checks that fight the project's
+# macro style or template idioms are disabled rather than silenced per site.
+Checks: >
+  bugprone-*,
+  clang-analyzer-*,
+  performance-*,
+  modernize-use-equals-default,
+  modernize-use-starts-ends-with,
+  -bugprone-assignment-in-if-condition,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-macro-parentheses,
+  -clang-analyzer-deadcode.DeadStores,
+  -performance-enum-size
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*/code/.*'
+FormatStyle: file
